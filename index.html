@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Junaid ❤️ Birthday Surprise</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    background:
+        radial-gradient(circle at 50% 15%,#39213d,transparent 35%),
+        linear-gradient(160deg,#080914,#10152b,#090a16);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.screen{
+    width:100%;
+    text-align:center;
+    animation:fade .6s ease;
+}
+
+.hidden{
+    display:none !important;
+}
+
+
+/* HEART */
+
+.heart{
+    font-size:90px;
+    filter:drop-shadow(0 0 25px #ff4f7b);
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    15%{transform:scale(1.12)}
+    30%{transform:scale(1)}
+}
+
+
+/* HEADINGS */
+
+h1{
+    font-size:32px;
+    margin:18px 0 10px;
+}
+
+.subtitle{
+    color:#d3c5d0;
+    line-height:1.7;
+    font-size:15px;
+}
+
+
+/* BUTTON */
+
+.startButton{
+    margin-top:28px;
+    padding:15px 28px;
+    border:1px solid #ff6b91;
+    border-radius:30px;
+    background:#321827;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,82,124,.2);
+    transition:.3s;
+}
+
+.startButton:hover{
+    background:#4a2033;
+    box-shadow:0 0 30px rgba(255,82,124,.5);
+    transform:translateY(-2px);
+}
+
+
+/* LOCKS */
+
+.locks{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-bottom:32px;
+}
+
+.lock{
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111527;
+    border:1px solid #383650;
+    font-size:27px;
+    transition:.5s;
+}
+
+.lock.unlocked{
+    background:#492137;
+    border-color:#ff6b91;
+    box-shadow:0 0 22px rgba(255,82,124,.45);
+    transform:scale(1.08);
+}
+
+
+/* QUESTIONS */
+
+.questionNumber{
+    color:#ff91ad;
+    font-size:13px;
+    letter-spacing:2px;
+    margin-bottom:14px;
+}
+
+.question{
+    font-size:23px;
+    line-height:1.5;
+    margin-bottom:24px;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+}
+
+.option{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #34364d;
+    background:#111527;
+    color:#fff;
+    cursor:pointer;
+    font-size:15px;
+    transition:.25s;
+}
+
+.option:hover{
+    background:#211b31;
+    border-color:#ff6b91;
+    transform:translateY(-2px);
+}
+
+.option.correct{
+    background:#4a2638;
+    border-color:#ff91ad;
+    box-shadow:0 0 18px rgba(255,105,145,.25);
+}
+
+.option.wrong{
+    background:#42232e;
+    border-color:#c95c73;
+}
+
+.feedback{
+    min-height:25px;
+    margin-top:15px;
+    color:#e8cbd7;
+}
+
+
+/* MYSTERY BOX */
+
+.boxGlow{
+    display:inline-block;
+    padding:28px;
+    margin-top:25px;
+    border-radius:50%;
+    animation:glow 2s infinite alternate;
+}
+
+.mysteryBox{
+    font-size:125px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.mysteryBox:hover{
+    transform:scale(1.1);
+}
+
+.boxText{
+    color:#cdbdca;
+    margin-top:8px;
+}
+
+@keyframes glow{
+    from{
+        box-shadow:0 0 10px rgba(255,82,124,.1);
+    }
+    to{
+        box-shadow:0 0 50px rgba(255,82,124,.55);
+    }
+}
+
+
+/* LETTER */
+
+.letter{
+    background:#fff8f7;
+    color:#301d27;
+    max-width:450px;
+    padding:40px 25px;
+    border-radius:16px;
+    border:2px solid #ff9ab2;
+    box-shadow:
+        0 0 35px rgba(255,92,130,.35),
+        0 20px 60px rgba(0,0,0,.5);
+    animation:letterOpen .8s ease;
+}
+
+.letterHeart{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.letter h2{
+    color:#a82e52;
+    font-family:Georgia,serif;
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+.urdu{
+    direction:rtl;
+    text-align:center;
+    font-family:
+        "Noto Nastaliq Urdu",
+        "Noto Naskh Arabic",
+        "Segoe UI",
+        serif;
+    font-size:21px;
+    line-height:2.2;
+    color:#3b2630;
+}
+
+.signature{
+    margin-top:25px;
+    color:#916577;
+    font-size:13px;
+}
+
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    pointer-events:none;
+    z-index:50;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(600deg);
+        opacity:0;
+    }
+}
+
+
+/* ANIMATIONS */
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes letterOpen{
+    from{
+        opacity:0;
+        transform:scale(.7) rotate(-3deg);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) rotate(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media(max-width:450px){
+
+    h1{
+        font-size:28px;
+    }
+
+    .question{
+        font-size:21px;
+    }
+
+    .heart{
+        font-size:75px;
+    }
+
+    .mysteryBox{
+        font-size:105px;
+    }
+
+    .urdu{
+        font-size:19px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- START -->
+
+<div class="screen" id="startScreen">
+
+    <div class="heart">❤️</div>
+
+    <h1>
+        A Little Surprise For Junaid
+    </h1>
+
+    <p class="subtitle">
+
+        I made something special for you...
+
+        <br>
+
+        But first, let's see
+        how well you remember our story. 💗
+
+    </p>
+
+    <button
+        class="startButton"
+        onclick="startGame()">
+
+        Open The Mystery ✨
+
+    </button>
+
+</div>
+
+
+
+<!-- QUESTIONS -->
+
+<div class="screen hidden" id="questionScreen">
+
+    <div class="locks">
+
+        <div class="lock" id="lock1">🔒</div>
+
+        <div class="lock" id="lock2">🔒</div>
+
+        <div class="lock" id="lock3">🔒</div>
+
+    </div>
+
+
+    <div
+        class="questionNumber"
+        id="questionNumber">
+
+        QUESTION 01 / 03
+
+    </div>
+
+
+    <div
+        class="question"
+        id="questionText">
+    </div>
+
+
+    <div
+        class="options"
+        id="options">
+    </div>
+
+
+    <div
+        class="feedback"
+        id="feedback">
+    </div>
+
+</div>
+
+
+
+<!-- BOX -->
+
+<div
+    class="screen hidden"
+    id="boxScreen">
+
+    <h1>
+        You Unlocked Everything! 🔓
+    </h1>
+
+    <p class="subtitle">
+
+        You remembered our story... ❤️
+
+        <br>
+
+        Now there's one last surprise.
+
+    </p>
+
+
+    <div class="boxGlow">
+
+        <div
+            class="mysteryBox"
+            onclick="openBox()">
+
+            🎁
+
+        </div>
+
+    </div>
+
+
+    <p class="boxText">
+        Tap the box 💗
+    </p>
+
+</div>
+
+
+
+<!-- LETTER -->
+
+<div
+    class="screen hidden"
+    id="letterScreen">
+
+    <div class="letter">
+
+        <div class="letterHeart">
+            💌
+        </div>
+
+
+        <h2>
+            Happy 23rd Birthday Junaid ❤️
+        </h2>
+
+
+        <p class="urdu">
+اللّٰہ آپ کو لمبی، خوشگوار اور صحت مند زندگی عطا کرے۔ آپ کی ہر خواہش پوری ہو۔ سالگرہ مبارک!
+
+
+        </p>
+
+
+        <div class="signature">
+            With lots of love & good wishes 💗
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* QUESTIONS */
+
+let currentQuestion = 0;
+
+
+const questions = [
+
+    {
+        question:
+        "Hum pehli baar kahan mile the?",
+
+        options:[
+            "School",
+            "Park",
+            "Nani ke ghar ❤️",
+            "Market"
+        ],
+
+        correct:2
+    },
+
+
+    {
+        question:
+        "Humne pehli baar properly kab baat ki thi?",
+
+        options:[
+            "12/08/2017",
+            "12/08/2018",
+            "12/08/2019 ❤️",
+            "12/08/2020"
+        ],
+
+        correct:2
+    },
+
+
+    {
+        question:
+        "Hamare relationship ko kitne saal ho gaye hain?",
+
+        options:[
+            "5 years",
+            "6 years",
+            "7 years ❤️",
+            "8 years"
+        ],
+
+        correct:2
+    }
+
+];
+
+
+/* START GAME */
+
+function startGame(){
+
+    document
+    .getElementById("startScreen")
+    .classList.add("hidden");
+
+    document
+    .getElementById("questionScreen")
+    .classList.remove("hidden");
+
+    showQuestion();
+}
+
+
+/* SHOW QUESTION */
+
+function showQuestion(){
+
+    const q =
+    questions[currentQuestion];
+
+
+    document
+    .getElementById("questionNumber")
+    .innerText =
+    "QUESTION 0" +
+    (currentQuestion+1) +
+    " / 03";
+
+
+    document
+    .getElementById("questionText")
+    .innerText =
+    q.question;
+
+
+    document
+    .getElementById("feedback")
+    .innerText = "";
+
+
+    const options =
+    document.getElementById("options");
+
+    options.innerHTML = "";
+
+
+    q.options.forEach(
+        (option,index)=>{
+
+            const button =
+            document.createElement("button");
+
+            button.className="option";
+
+            button.innerText=option;
+
+            button.onclick=()=>{
+
+                checkAnswer(
+                    index,
+                    button
+                );
+
+            };
+
+            options.appendChild(button);
+
+        }
+    );
+}
+
+
+/* CHECK ANSWER */
+
+function checkAnswer(index,button){
+
+    const q =
+    questions[currentQuestion];
+
+
+    if(index === q.correct){
+
+        button.classList.add("correct");
+
+        document
+        .getElementById("feedback")
+        .innerText =
+        "✨ Correct! Lock unlocked ❤️";
+
+        unlockLock();
+
+        setTimeout(
+            nextQuestion,
+            900
+        );
+
+    }else{
+
+        button.classList.add("wrong");
+
+        document
+        .getElementById("feedback")
+        .innerText =
+        "😏 Hmm... try again!";
+
+    }
+}
+
+
+/* UNLOCK LOCK */
+
+function unlockLock(){
+
+    const lock =
+    document.getElementById(
+        "lock"+(currentQuestion+1)
+    );
+
+    lock.innerText="🔓";
+
+    lock.classList.add("unlocked");
+}
+
+
+/* NEXT */
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+
+    if(currentQuestion >= 3){
+
+        document
+        .getElementById("questionScreen")
+        .classList.add("hidden");
+
+
+        document
+        .getElementById("boxScreen")
+        .classList.remove("hidden");
+
+        return;
+    }
+
+
+    showQuestion();
+}
+
+
+/* OPEN BOX */
+
+function openBox(){
+
+    createConfetti();
+
+    document
+    .getElementById("boxScreen")
+    .classList.add("hidden");
+
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("letterScreen")
+        .classList.remove("hidden");
+
+    },700);
+}
+
+
+/* CONFETTI */
+
+function createConfetti(){
+
+    for(let i=0;i<70;i++){
+
+        const item =
+        document.createElement("div");
+
+        item.className="confetti";
+
+        item.innerText =
+        Math.random()>0.5
+        ? "🎉"
+        : "❤️";
+
+
+        item.style.left =
+        Math.random()*100+"vw";
+
+
+        item.style.fontSize =
+        (12+Math.random()*20)+"px";
+
+
+        item.style.animationDuration =
+        (2+Math.random()*2)+"s";
+
+
+        document.body.appendChild(item);
+
+
+        setTimeout(()=>{
+
+            item.remove();
+
+        },4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
